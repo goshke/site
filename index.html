@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Влияние интернета на успеваемость школьников: факты, статистика и рекомендации. Проектная работа, 2025.">
+<meta property="og:title" content="Интернет и учёба: найди баланс">
+<meta property="og:description" content="Разбираем данные, разрушаем мифы и даём конкретные советы на основе российских и международных исследований.">
+<meta property="og:type" content="website">
+<title>Интернет и учёба: найди баланс</title>
+
+<!-- Preconnect для быстрой загрузки шрифтов -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════
+   RESET & VARIABLES
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:     #1a1a1a;
+  --ink2:    #3d3d3d;
+  --muted:   #7a7a7a;
+  --faint:   #b0b0b0;
+  --bg:      #f9f7f4;
+  --bg2:     #f2efe9;
+  --white:   #ffffff;
+  --rule:    #e0dbd3;
+  --accent:  #2a5298;
+  --accent2: #1e3d72;
+  --green:   #2d6a4f;
+  --amber:   #b45309;
+  --red:     #c0392b;
+  --serif:   'Lora', Georgia, serif;
+  --sans:    'Manrope', system-ui, sans-serif;
+  --nav-h:   60px;
+  --radius:  12px;
+  --shadow:  0 2px 16px rgba(0,0,0,.06);
+}
+
+/* ═══════════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════════ */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 16px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ═══════════════════════════════════════════════
+   FOCUS (доступность)
+═══════════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  background: rgba(249,247,244,.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.08); }
+
+.nav-brand {
+  font-family: var(--serif);
+  font-size: .95rem; font-weight: 600;
+  color: var(--ink); text-decoration: none;
+  letter-spacing: .01em;
+  transition: color .2s;
+}
+.nav-brand:hover { color: var(--accent); }
+
+.nav-links { display: flex; gap: .15rem; list-style: none; }
+.nav-links a {
+  font-size: .8rem; font-weight: 500;
+  color: var(--muted); text-decoration: none;
+  padding: .4rem .85rem; border-radius: 6px;
+  transition: color .2s, background .2s;
+  letter-spacing: .02em;
+}
+.nav-links a:hover { color: var(--ink); background: var(--bg2); }
+.nav-links a.active { color: var(--accent); background: rgba(42,82,152,.07); }
+
+.nav-badge {
+  font-size: .7rem; font-weight: 600;
+  color: var(--muted); letter-spacing: .08em;
+  text-transform: uppercase;
+  border: 1px solid var(--rule);
+  border-radius: 4px; padding: .2rem .6rem;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: calc(var(--nav-h) + 3rem) 3rem 5rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+  position: relative; overflow: hidden;
+}
+
+/* Сетка фона */
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: .3;
+  pointer-events: none;
+}
+
+/* Декоративный акцент */
+.hero-accent {
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(42,82,152,.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 1120px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 380px; gap: 5rem; align-items: center;
+}
+
+.hero-eyebrow {
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.5rem; display: block;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -.02em; color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+h1 em { font-style: italic; color: var(--accent); }
+
+.hero-lead {
+  font-size: 1.05rem; color: var(--ink2); line-height: 1.8;
+  max-width: 440px; margin-bottom: 2.5rem;
+}
+
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--accent); color: #fff; text-decoration: none;
+  padding: .8rem 1.8rem; border-radius: 8px;
+  font-size: .88rem; font-weight: 600; letter-spacing: .02em;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 2px 8px rgba(42,82,152,.25);
+}
+.btn-primary:hover {
+  background: var(--accent2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(42,82,152,.3);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1.5px solid var(--rule);
+  color: var(--ink2); text-decoration: none;
+  padding: .8rem 1.6rem; border-radius: 8px;
+  font-size: .88rem; font-weight: 500;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.btn-outline:hover { border-color: var(--ink2); color: var(--ink); background: var(--bg2); }
+
+/* ─ Hero stats panel ─ */
+.hero-panel {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.hp-header {
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+.hp-stat { padding: 1.4rem 1.5rem; border-bottom: 1px solid var(--rule); }
+.hp-stat:last-child { border-bottom: none; }
+
+.hp-num {
+  font-family: var(--serif); font-size: 2.5rem; font-weight: 700;
+  line-height: 1; color: var(--ink); margin-bottom: .35rem;
+  letter-spacing: -.02em;
+}
+.hp-num.c-blue  { color: var(--accent); }
+.hp-num.c-green { color: var(--green); }
+.hp-num.c-amber { color: var(--amber); }
+.hp-desc { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+
+/* ═══════════════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════════════ */
+section { padding: 7rem 3rem; scroll-margin-top: var(--nav-h); }
+.inner { max-width: 1120px; margin: 0 auto; }
+
+.s-label {
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--accent); display: block; margin-bottom: 1rem;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 700; line-height: 1.2;
+  letter-spacing: -.015em; color: var(--ink); margin-bottom: .8rem;
+}
+.s-intro {
+  font-size: 1rem; color: var(--muted); max-width: 500px;
+  line-height: 1.8; margin-bottom: 4rem;
+}
+.divider { width: 100%; height: 1px; background: var(--rule); }
+
+/* ═══════════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════════ */
+#stats { background: var(--bg2); }
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+.kpi {
+  background: var(--white);
+  padding: 1.75rem 1.5rem;
+  transition: background .2s;
+}
+.kpi:hover { background: #fafafa; }
+
+.kpi-n {
+  font-family: var(--serif); font-size: 2.5rem; font-weight: 700;
+  line-height: 1; color: var(--ink); margin-bottom: .5rem;
+  letter-spacing: -.02em;
+}
+.kpi-n.blue  { color: var(--accent); }
+.kpi-n.green { color: var(--green); }
+.kpi-n.amber { color: var(--amber); }
+
+.kpi-t { font-size: .85rem; color: var(--ink2); line-height: 1.55; margin-bottom: .75rem; }
+.kpi-src { font-size: .7rem; color: var(--faint); letter-spacing: .03em; }
+
+/* ─ Chart ─ */
+.chart-wrap {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius); padding: 2rem 2.25rem;
+  box-shadow: var(--shadow);
+}
+.chart-lbl {
+  font-size: .75rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.75rem;
+}
+.bar-row {
+  display: grid; grid-template-columns: 130px 1fr 48px;
+  align-items: center; gap: 1.25rem; margin-bottom: 1rem;
+}
+.bar-name { font-size: .82rem; color: var(--muted); text-align: right; }
+.bar-track {
+  background: var(--bg2); border-radius: 4px;
+  height: 9px; overflow: hidden;
+}
+/* fill: ширина задаётся inline style на .bar-track через --w,
+   анимация идёт через transform: scaleX */
+.bar-fill {
+  height: 100%; border-radius: 4px;
+  width: 100%; /* растягиваем на полный трек */
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.1s cubic-bezier(.4,0,.2,1);
+  will-change: transform;
+}
+.bar-fill.go { transform: scaleX(1); }
+
+.bar-pct { font-size: .82rem; font-weight: 600; color: var(--ink); }
+
+/* ═══════════════════════════════════════════════
+   QUOTE BAND
+═══════════════════════════════════════════════ */
+.quote-band {
+  background: var(--accent);
+  padding: 5rem 3rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.quote-band::before {
+  content: '\201C';
+  position: absolute; top: -2rem; left: 50%; transform: translateX(-50%);
+  font-family: var(--serif); font-size: 20rem; line-height: 1;
+  color: rgba(255,255,255,.05); pointer-events: none;
+  user-select: none;
+}
+.quote-band blockquote {
+  position: relative;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  font-style: italic; font-weight: 400; color: #fff;
+  max-width: 740px; margin: 0 auto 1.2rem; line-height: 1.6;
+}
+.quote-band cite {
+  position: relative;
+  font-size: .8rem; color: rgba(255,255,255,.65);
+  font-style: normal; letter-spacing: .05em;
+}
+
+/* ═══════════════════════════════════════════════
+   SURVEY
+═══════════════════════════════════════════════ */
+#survey { background: var(--white); }
+
+.survey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+.sq {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius); padding: 1.6rem 1.75rem;
+  transition: box-shadow .2s;
+}
+.sq:hover { box-shadow: var(--shadow); }
+
+.sq-q {
+  font-size: .8rem; font-weight: 700;
+  letter-spacing: .04em; color: var(--muted);
+  text-transform: uppercase; margin-bottom: 1.25rem;
+}
+.sq-bars { display: flex; flex-direction: column; gap: .85rem; }
+.sq-row { display: flex; align-items: center; gap: .85rem; }
+.sq-lbl { font-size: .82rem; color: var(--ink2); width: 190px; flex-shrink: 0; line-height: 1.4; }
+.sq-track {
+  flex: 1; background: var(--bg2);
+  border-radius: 4px; height: 7px; overflow: hidden;
+  /* ширина трека = 100%, scaleX на fill имитирует нужный процент */
+}
+.sq-fill {
+  height: 100%; border-radius: 4px;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.1s cubic-bezier(.4,0,.2,1);
+  will-change: transform;
+}
+.sq-fill.go { transform: scaleX(1); }
+.sq-pct { font-size: .8rem; font-weight: 600; color: var(--ink); width: 36px; text-align: right; flex-shrink: 0; }
+
+.survey-note {
+  margin-top: 1.5rem; padding: 1rem 1.25rem;
+  background: rgba(42,82,152,.06);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: .82rem; color: var(--ink2); line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════
+   PROS/CONS
+═══════════════════════════════════════════════ */
+#proscons { background: var(--bg2); }
+
+.pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.pc {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.pc-top {
+  padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; gap: .85rem;
+}
+.pc-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 700; flex-shrink: 0;
+}
+.pc.plus .pc-icon { background: rgba(45,106,79,.1); color: var(--green); }
+.pc.minus .pc-icon { background: rgba(180,83,9,.1); color: var(--amber); }
+
+.pc-top h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+
+.pc-body { padding: 1.5rem 1.75rem; }
+.pc-item {
+  display: flex; gap: .75rem;
+  font-size: .88rem; color: var(--ink2); line-height: 1.65;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.pc-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  flex-shrink: 0; margin-top: .62rem;
+}
+.pc.plus  .dot { background: var(--green); }
+.pc.minus .dot { background: var(--amber); }
+
+/* ═══════════════════════════════════════════════
+   TIPS
+═══════════════════════════════════════════════ */
+#tips { background: var(--white); }
+
+.tips-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.tip {
+  background: var(--bg); padding: 2rem 1.75rem;
+  transition: background .2s;
+  cursor: default;
+}
+.tip:hover { background: var(--white); }
+
+.tip-n {
+  font-family: var(--serif); font-size: 2rem; font-weight: 700;
+  color: var(--rule); line-height: 1; margin-bottom: 1.1rem;
+  letter-spacing: -.02em;
+  transition: color .2s;
+}
+.tip:hover .tip-n { color: rgba(42,82,152,.18); }
+
+.tip-title { font-size: .95rem; font-weight: 700; color: var(--ink); margin-bottom: .6rem; line-height: 1.35; }
+.tip-text { font-size: .85rem; color: var(--muted); line-height: 1.7; }
+
+/* ═══════════════════════════════════════════════
+   RESOURCES
+═══════════════════════════════════════════════ */
+#resources { background: var(--bg2); }
+
+.res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+
+.res {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius); padding: 1.5rem;
+  transition: border-color .22s, box-shadow .22s, transform .22s;
+  box-shadow: var(--shadow);
+}
+.res:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px rgba(42,82,152,.1);
+  transform: translateY(-3px);
+}
+.res:active { transform: translateY(-1px); }
+
+.res-tag {
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: .22rem .6rem; border-radius: 4px;
+  display: inline-block; margin-bottom: 1rem;
+}
+.t-edu { background: rgba(42,82,152,.08); color: var(--accent); }
+.t-gov { background: rgba(45,106,79,.08); color: var(--green); }
+.t-vid { background: rgba(180,83,9,.08); color: var(--amber); }
+
+.res-abbr {
+  width: 44px; height: 44px; border-radius: 10px;
+  border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: .9rem; font-weight: 700;
+  color: var(--ink2); margin-bottom: 1rem; background: var(--bg);
+}
+.res-name { font-weight: 700; font-size: .97rem; color: var(--ink); margin-bottom: .4rem; }
+.res-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+.res-link {
+  font-size: .72rem; color: var(--faint);
+  margin-top: .85rem; display: flex; align-items: center; gap: .3rem;
+  transition: color .2s;
+}
+.res:hover .res-link { color: var(--accent); }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer { background: var(--ink); color: rgba(255,255,255,.5); padding: 4rem 3rem 2.5rem; }
+.footer-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3.5rem;
+  margin-bottom: 3rem;
+}
+.foot-brand { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: .6rem; }
+.foot-desc { font-size: .82rem; line-height: 1.7; max-width: 280px; }
+.foot-h { font-size: .68rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.28); margin-bottom: 1.1rem; }
+.foot-links { display: flex; flex-direction: column; gap: .5rem; }
+.foot-links a {
+  font-size: .82rem; color: rgba(255,255,255,.42);
+  text-decoration: none; transition: color .2s;
+}
+.foot-links a:hover { color: #fff; }
+.foot-bottom {
+  max-width: 1120px; margin: 0 auto;
+  padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.08);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .76rem;
+}
+.foot-bottom span:last-child { color: rgba(255,255,255,.22); }
+
+/* ═══════════════════════════════════════════════
+   REVEAL ANIMATION
+═══════════════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.reveal.shown { opacity: 1; transform: none; }
+.d1 { transition-delay: .12s; }
+.d2 { transition-delay: .24s; }
+.d3 { transition-delay: .36s; }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  nav { padding: 0 1.5rem; }
+  section { padding: 5rem 1.5rem; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-panel { display: none; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .survey-grid { grid-template-columns: 1fr; }
+  .pc-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr 1fr; }
+  .res-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-inner > :first-child { grid-column: 1 / -1; }
+  .quote-band { padding: 4rem 1.5rem; }
+}
+@media (max-width: 600px) {
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1rem; }
+  h1 { font-size: 2.4rem; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .res-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .foot-bottom { flex-direction: column; gap: .5rem; text-align: center; }
+  .bar-row { grid-template-columns: 90px 1fr 40px; }
+}
+
+/* ═══════════════════════════════════════════════
+   PRINT
+═══════════════════════════════════════════════ */
+@media print {
+  nav, .hero-btns { display: none; }
+  section { padding: 2rem 0; break-inside: avoid; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ──────────── NAV ──────────── -->
+<nav id="main-nav" aria-label="Навигация">
+  <a href="#hero" class="nav-brand">Интернет и учёба</a>
+  <ul class="nav-links" role="list">
+    <li><a href="#stats">Статистика</a></li>
+    <li><a href="#survey">Анкетирование</a></li>
+    <li><a href="#proscons">Анализ</a></li>
+    <li><a href="#tips">Рекомендации</a></li>
+    <li><a href="#resources">Ресурсы</a></li>
+  </ul>
+  <span class="nav-badge" aria-label="Год проекта">Проект 2025</span>
+</nav>
+
+<!-- ──────────── HERO ──────────── -->
+<section id="hero" aria-labelledby="hero-title">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-accent" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="reveal">
+      <span class="hero-eyebrow">Проектная работа · 2025</span>
+      <h1 id="hero-title">Интернет<br>и <em>учёба</em>:<br>найди баланс</h1>
+      <p class="hero-lead">Интернет — мощный инструмент или главный враг успеваемости? Разбираем данные, разрушаем мифы и даём конкретные советы на основе российских и международных исследований.</p>
+      <div class="hero-btns">
+        <a href="#stats" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 2v10M2 7l5 5 5-5"/></svg>
+          Читать исследование
+        </a>
+        <a href="#resources" class="btn-outline">Полезные ресурсы</a>
+      </div>
+    </div>
+    <div class="hero-panel reveal d1" aria-label="Ключевые цифры">
+      <div class="hp-header">Ключевые цифры</div>
+      <div class="hp-stat">
+        <div class="hp-num c-blue" data-count="89" data-sfx="%">0%</div>
+        <div class="hp-desc">российских школьников ежедневно выходят в интернет</div>
+      </div>
+      <div class="hp-stat">
+        <div class="hp-num">4–6 ч</div>
+        <div class="hp-desc">в среднем проводит онлайн школьник в будний день</div>
+      </div>
+      <div class="hp-stat">
+        <div class="hp-num c-amber" data-count="30" data-sfx="%">0%</div>
+        <div class="hp-desc">экранного времени тратится на образование</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" role="separator"></div>
+
+<!-- ──────────── STATS ──────────── -->
+<section id="stats" aria-labelledby="stats-title">
+  <div class="inner">
+    <span class="s-label">Факты и цифры</span>
+    <h2 id="stats-title">Что говорят данные</h2>
+    <p class="s-intro">Результаты российских и международных исследований о связи между интернетом и успеваемостью.</p>
+
+    <div class="kpi-grid reveal" role="list">
+      <div class="kpi" role="listitem">
+        <div class="kpi-n blue" data-count="74" data-sfx="%">74%</div>
+        <div class="kpi-t">школьников используют интернет для домашних заданий</div>
+        <div class="kpi-src">НИУ ВШЭ, 2022</div>
+      </div>
+      <div class="kpi" role="listitem">
+        <div class="kpi-n">2 ч</div>
+        <div class="kpi-t">в сутки — оптимальный лимит для высокой успеваемости</div>
+        <div class="kpi-src">PISA, 2022</div>
+      </div>
+      <div class="kpi" role="listitem">
+        <div class="kpi-n amber">−25%</div>
+        <div class="kpi-t">показатели успешности при более 4 часов онлайн ежедневно</div>
+        <div class="kpi-src">ИВФ РАО, 2022</div>
+      </div>
+      <div class="kpi" role="listitem">
+        <div class="kpi-n green" data-count="54" data-sfx="%">54%</div>
+        <div class="kpi-t">подростков отвлекаются на телефон во время выполнения ДЗ</div>
+        <div class="kpi-src">ВЦИОМ, 2023</div>
+      </div>
+    </div>
+
+    <!-- Правильная реализация: ширина трека через CSS custom property,
+         fill занимает 100% трека, scaleX анимирует -->
+    <div class="chart-wrap reveal d1">
+      <div class="chart-lbl">Структура экранного времени школьников (% от общего времени в сети)</div>
+      <div class="bar-row">
+        <div class="bar-name">Развлечения</div>
+        <div class="bar-track" style="--w:.70"><div class="bar-fill" style="background:var(--amber)"></div></div>
+        <div class="bar-pct">70%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">Соцсети</div>
+        <div class="bar-track" style="--w:.55"><div class="bar-fill" style="background:var(--ink2)"></div></div>
+        <div class="bar-pct">55%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">Онлайн-игры</div>
+        <div class="bar-track" style="--w:.38"><div class="bar-fill" style="background:var(--muted)"></div></div>
+        <div class="bar-pct">38%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-name">Образование</div>
+        <div class="bar-track" style="--w:.30"><div class="bar-fill" style="background:var(--green)"></div></div>
+        <div class="bar-pct">30%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── QUOTE ──────────── -->
+<div class="quote-band" role="figure" aria-label="Цитата исследователя">
+  <blockquote>«После каждого отвлечения человеку нужно в среднем 23 минуты, чтобы вернуться к прежнему уровню концентрации»</blockquote>
+  <cite>— Глория Марк, Калифорнийский университет, 2008</cite>
+</div>
+
+<!-- ──────────── SURVEY ──────────── -->
+<section id="survey" aria-labelledby="survey-title">
+  <div class="inner">
+    <span class="s-label">Собственное исследование</span>
+    <h2 id="survey-title">Анкетирование учащихся</h2>
+    <p class="s-intro">В марте 2025 года проведён опрос среди 42 обучающихся 10–11 классов. 21 юноша и 21 девушка, возраст 17–18 лет.</p>
+    <div class="survey-grid">
+
+      <div class="sq reveal">
+        <div class="sq-q">Сколько часов в день вы в интернете?</div>
+        <div class="sq-bars">
+          <div class="sq-row">
+            <div class="sq-lbl">До 1 часа</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".12" style="background:var(--green)"></div></div>
+            <div class="sq-pct">12%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">1–2 часа</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".26" style="background:var(--green)"></div></div>
+            <div class="sq-pct">26%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">2–4 часа</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".43" style="background:var(--amber)"></div></div>
+            <div class="sq-pct">43%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">Более 4 часов</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".19" style="background:var(--red)"></div></div>
+            <div class="sq-pct">19%</div>
+          </div>
+        </div>
+        <div class="survey-note">62% опрошенных проводят в сети более 2 часов в учебные дни — превышая рекомендованный PISA порог.</div>
+      </div>
+
+      <div class="sq reveal d1">
+        <div class="sq-q">На что тратится время в интернете?</div>
+        <div class="sq-bars">
+          <div class="sq-row">
+            <div class="sq-lbl">Соцсети и мессенджеры</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".40" style="background:var(--ink2)"></div></div>
+            <div class="sq-pct">40%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">Видео и стриминг</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".29" style="background:var(--muted)"></div></div>
+            <div class="sq-pct">29%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">Учёба и поиск</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".21" style="background:var(--green)"></div></div>
+            <div class="sq-pct">21%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">Онлайн-игры</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".10" style="background:var(--amber)"></div></div>
+            <div class="sq-pct">10%</div>
+          </div>
+        </div>
+        <div class="survey-note">Лишь 21% тратят большую часть времени на образовательные цели.</div>
+      </div>
+
+      <div class="sq reveal">
+        <div class="sq-q">Мешает ли интернет учиться?</div>
+        <div class="sq-bars">
+          <div class="sq-row">
+            <div class="sq-lbl">Да, часто</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".33" style="background:var(--red)"></div></div>
+            <div class="sq-pct">33%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">Иногда</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".48" style="background:var(--amber)"></div></div>
+            <div class="sq-pct">48%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">Нет</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".19" style="background:var(--green)"></div></div>
+            <div class="sq-pct">19%</div>
+          </div>
+        </div>
+        <div class="survey-note">81% в той или иной мере фиксируют негативное влияние интернета на учёбу.</div>
+      </div>
+
+      <div class="sq reveal d1">
+        <div class="sq-q">Умеете ли вы контролировать время в сети?</div>
+        <div class="sq-bars">
+          <div class="sq-row">
+            <div class="sq-lbl">Хорошо контролирую</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".21" style="background:var(--green)"></div></div>
+            <div class="sq-pct">21%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">С трудом</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".55" style="background:var(--amber)"></div></div>
+            <div class="sq-pct">55%</div>
+          </div>
+          <div class="sq-row">
+            <div class="sq-lbl">Не контролирую</div>
+            <div class="sq-track"><div class="sq-fill" data-pct=".24" style="background:var(--red)"></div></div>
+            <div class="sq-pct">24%</div>
+          </div>
+        </div>
+        <div class="survey-note">Лишь каждый пятый уверен в способности самостоятельно управлять экранным временем.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider" role="separator"></div>
+
+<!-- ──────────── PROS/CONS ──────────── -->
+<section id="proscons" aria-labelledby="proscons-title">
+  <div class="inner">
+    <span class="s-label">Анализ</span>
+    <h2 id="proscons-title">Плюсы и минусы</h2>
+    <p class="s-intro">Интернет не враг и не спаситель — его эффект полностью зависит от того, как им пользоваться.</p>
+    <div class="pc-grid reveal">
+      <div class="pc plus">
+        <div class="pc-top">
+          <div class="pc-icon" aria-hidden="true">+</div>
+          <h3>Положительное влияние</h3>
+        </div>
+        <div class="pc-body">
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Доступ к образовательным ресурсам: курсы, видеолекции, онлайн-репетиторы без привязки к географии</div>
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Самостоятельность: изучить любую тему в удобное время и в собственном темпе</div>
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Формирование медиаграмотности — умения искать, проверять и оценивать информацию</div>
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Совместная учёба: групповые чаты, облачные документы, образовательные форумы</div>
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Адаптивные платформы подстраиваются под индивидуальный уровень знаний ученика</div>
+        </div>
+      </div>
+      <div class="pc minus">
+        <div class="pc-top">
+          <div class="pc-icon" aria-hidden="true">−</div>
+          <h3>Негативное влияние</h3>
+        </div>
+        <div class="pc-body">
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Разрушение концентрации: 23 минуты на восстановление после каждого отвлечения</div>
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Интернет-зависимость — признаки фиксируются у 10–15% российских подростков</div>
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Нарушение сна из-за синего света экранов и ночного использования гаджетов</div>
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Академическая нечестность: готовые решебники и сочинения в открытом доступе</div>
+          <div class="pc-item"><span class="dot" aria-hidden="true"></span>Клиповое мышление снижает способность к глубокому анализу и длинным текстам</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" role="separator"></div>
+
+<!-- ──────────── TIPS ──────────── -->
+<section id="tips" aria-labelledby="tips-title">
+  <div class="inner">
+    <span class="s-label">Советы</span>
+    <h2 id="tips-title">Рекомендации</h2>
+    <p class="s-intro">Практические советы для школьников, родителей и педагогов — основанные на реальных исследованиях.</p>
+    <div class="tips-grid reveal">
+      <div class="tip">
+        <div class="tip-n" aria-hidden="true">01</div>
+        <div class="tip-title">Установи лимит экранного времени</div>
+        <div class="tip-text">До 2 часов в день на развлечения — оптимальный порог по данным PISA. Используй встроенные инструменты ограничения на смартфоне.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-n" aria-hidden="true">02</div>
+        <div class="tip-title">Разделяй учёбу и отдых</div>
+        <div class="tip-text">Отключай уведомления соцсетей во время ДЗ. Метод «Помодоро»: 25 минут работы — 5 минут отдыха.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-n" aria-hidden="true">03</div>
+        <div class="tip-title">Выбирай образовательный контент</div>
+        <div class="tip-text">Учи.ру, Яндекс Учебник, Stepik, РЭШ — реально помогают на уроках и не менее интересны при правильном подходе.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-n" aria-hidden="true">04</div>
+        <div class="tip-title">Соблюдай гигиену сна</div>
+        <div class="tip-text">Убирай гаджеты за час до сна. Синий свет экрана блокирует мелатонин — это напрямую влияет на память и внимание.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-n" aria-hidden="true">05</div>
+        <div class="tip-title">Развивай критическое мышление</div>
+        <div class="tip-text">Проверяй информацию в нескольких источниках. Официальные сайты и научные источники надёжнее анонимных форумов.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-n" aria-hidden="true">06</div>
+        <div class="tip-title">Договорись о правилах дома</div>
+        <div class="tip-text">Совместные семейные правила работают лучше запретов. Обсуди с родителями комфортные для всех ограничения.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" role="separator"></div>
+
+<!-- ──────────── RESOURCES ──────────── -->
+<section id="resources" aria-labelledby="resources-title">
+  <div class="inner">
+    <span class="s-label">Образовательные платформы</span>
+    <h2 id="resources-title">Куда идти учиться онлайн</h2>
+    <p class="s-intro">Проверенные российские ресурсы для самостоятельного обучения.</p>
+    <div class="res-grid reveal">
+      <a href="https://uchiru.ru" target="_blank" rel="noopener noreferrer" class="res">
+        <span class="res-tag t-edu">Образование</span>
+        <div class="res-abbr" aria-hidden="true">У</div>
+        <div class="res-name">Учи.ру</div>
+        <div class="res-desc">Интерактивные задания по всем предметам с 1 по 11 класс. Адаптируется под уровень ученика, поддерживает ФГОС.</div>
+        <div class="res-link">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1v6"/></svg>
+          uchi.ru
+        </div>
+      </a>
+      <a href="https://education.yandex.ru" target="_blank" rel="noopener noreferrer" class="res">
+        <span class="res-tag t-edu">Образование</span>
+        <div class="res-abbr" aria-hidden="true">ЯУ</div>
+        <div class="res-name">Яндекс Учебник</div>
+        <div class="res-desc">Задания по школьным предметам, согласованные с ФГОС. Аналитика успеваемости для учеников и учителей. Бесплатно.</div>
+        <div class="res-link">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1v6"/></svg>
+          education.yandex.ru
+        </div>
+      </a>
+      <a href="https://stepik.org" target="_blank" rel="noopener noreferrer" class="res">
+        <span class="res-tag t-edu">Образование</span>
+        <div class="res-abbr" aria-hidden="true">St</div>
+        <div class="res-name">Stepik</div>
+        <div class="res-desc">Российская платформа с курсами по математике, программированию, биологии. Сотни бесплатных курсов.</div>
+        <div class="res-link">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1v6"/></svg>
+          stepik.org
+        </div>
+      </a>
+      <a href="https://resh.edu.ru" target="_blank" rel="noopener noreferrer" class="res">
+        <span class="res-tag t-gov">Государственный</span>
+        <div class="res-abbr" aria-hidden="true">РЭШ</div>
+        <div class="res-name">Российская электронная школа</div>
+        <div class="res-desc">Официальный ресурс Минпросвещения: видеоуроки и задания по всем предметам с 1 по 11 класс. Полностью бесплатно.</div>
+        <div class="res-link">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1v6"/></svg>
+          resh.edu.ru
+        </div>
+      </a>
+      <a href="https://yandex.ru/tutor" target="_blank" rel="noopener noreferrer" class="res">
+        <span class="res-tag t-edu">ЕГЭ / ОГЭ</span>
+        <div class="res-abbr" aria-hidden="true">ЯР</div>
+        <div class="res-name">Яндекс Репетитор</div>
+        <div class="res-desc">Тренировочные задания для подготовки к экзаменам с разбором ошибок. Математика, русский язык и другие предметы.</div>
+        <div class="res-link">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1v6"/></svg>
+          yandex.ru/tutor
+        </div>
+      </a>
+      <a href="https://interneturok.ru" target="_blank" rel="noopener noreferrer" class="res">
+        <span class="res-tag t-vid">Видеоуроки</span>
+        <div class="res-abbr" aria-hidden="true">ИУ</div>
+        <div class="res-name">Интернет-урок</div>
+        <div class="res-desc">Видеоуроки по всем предметам от 1 до 11 класса. Понятные объяснения сложных тем — бесплатно и без регистрации.</div>
+        <div class="res-link">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 9L9 1M9 1H3M9 1v6"/></svg>
+          interneturok.ru
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────── FOOTER ──────────── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="foot-brand">Интернет и учёба: найди баланс</div>
+      <div class="foot-desc">Проектная работа по информатике и обществознанию. 2025 год.</div>
+    </div>
+    <nav aria-label="Навигация в футере">
+      <div class="foot-h">Разделы</div>
+      <div class="foot-links">
+        <a href="#stats">Статистика</a>
+        <a href="#survey">Анкетирование</a>
+        <a href="#proscons">Анализ</a>
+        <a href="#tips">Рекомендации</a>
+        <a href="#resources">Ресурсы</a>
+      </div>
+    </nav>
+    <div>
+      <div class="foot-h">Источники</div>
+      <div class="foot-links">
+        <a href="https://wciom.ru" target="_blank" rel="noopener noreferrer">ВЦИОМ, 2023</a>
+        <a href="https://ioe.hse.ru" target="_blank" rel="noopener noreferrer">НИУ ВШЭ, 2022</a>
+        <a href="https://www.oecd.org/pisa" target="_blank" rel="noopener noreferrer">PISA, 2022</a>
+        <a href="https://rosstat.gov.ru" target="_blank" rel="noopener noreferrer">Росстат, 2023</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>Проектная работа «Влияние интернета на успеваемость обучающихся»</span>
+    <span>2025</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Reveal при прокрутке ── */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('shown');
+      revealObs.unobserve(e.target);
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* Герой: сразу показать */
+  document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('shown'), 80 + i * 160);
+  });
+
+  /* ── Анимация баров (исправленная логика) ──
+     Ширина трека = 100%. Нужный % хранится в data-pct на sq-fill
+     и через --w на bar-track для .bar-fill.
+     scaleX(target) достигается через CSS transition.
+     Без хаков с width + scaleX одновременно. */
+
+  function animateBars(container) {
+    /* Бары статистики (chart-wrap) */
+    container.querySelectorAll('.bar-fill').forEach((fill, i) => {
+      const track = fill.parentElement;
+      const w = parseFloat(track.style.getPropertyValue('--w') || '1');
+      setTimeout(() => {
+        fill.style.transform = `scaleX(${w})`;
+      }, i * 100);
+    });
+
+    /* Бары анкеты (sq-fill) */
+    container.querySelectorAll('.sq-fill').forEach((fill, i) => {
+      const pct = parseFloat(fill.dataset.pct || '1');
+      setTimeout(() => {
+        fill.style.transform = `scaleX(${pct})`;
+      }, i * 90);
+    });
+  }
+
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      animateBars(e.target);
+      barObs.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.chart-wrap, .sq').forEach(el => barObs.observe(el));
+
+  /* ── Счётчик ── */
+  function countUp(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const sfx = el.dataset.sfx || '';
+    const dur = 1200;
+    const t0 = performance.now();
+
+    function tick(now) {
+      const p = Math.min((now - t0) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(ease * target) + sfx;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      countObs.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.hero-panel, .kpi-grid').forEach(el => countObs.observe(el));
+
+  /* ── Активный пункт навигации при прокрутке ── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const navHighlight = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => navHighlight.observe(s));
+
+  /* ── Тень на nav при прокрутке ── */
+  const nav = document.getElementById('main-nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+})();
+</script>
+</body>
+</html>
